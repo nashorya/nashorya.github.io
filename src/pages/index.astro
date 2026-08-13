@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import InkPool from '../components/InkPool.astro';
+import { site, works } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const opening = posts[0];
+---
+
+<Base current="walk" kind="walk">
+  <main id="content">
+    <section class="hero" aria-labelledby="name">
+      <p class="hero__aside">一笔未尽</p>
+      <div class="hero__text">
+        <p class="kicker">Ink · nashorya</p>
+        <h1 class="display" id="name">{site.name}</h1>
+        <p class="lead">顺着这一笔走。它从湿处起，到飞白也不停。</p>
+      </div>
+    </section>
+
+    <div class="breath" aria-hidden="true"></div>
+
+    <section aria-labelledby="work-heading">
+      <h2 class="sr-only" id="work-heading">作品</h2>
+      {
+        works.map((work, i) => (
+          <InkPool work={work} side={i % 2 === 0 ? 'left' : 'right'} />
+        ))
+      }
+    </section>
+
+    {
+      opening && (
+        <article class="pool pool--left" aria-labelledby="journal-heading">
+          <p class="kicker">Journal</p>
+          <h2 class="pool__title" id="journal-heading">
+            <a href={`/journal/${opening.id}/`}>{opening.data.title}</a>
+          </h2>
+          <p class="meta-line">
+            <time datetime={opening.data.date.toISOString().slice(0, 10)}>
+              {opening.data.date.toISOString().slice(0, 10)}
+            </time>
+          </p>
+          <p class="pool__note">{opening.data.excerpt}</p>
+          <a class="pool__go" href="/journal/">手记</a>
+        </article>
+      )
+    }
+
+    <article class="pool pool--right" aria-labelledby="about-heading">
+      <p class="kicker">About</p>
+      <h2 class="pool__title" id="about-heading"><a href="/about/">关于</a></h2>
+      <p class="pool__note">GitHub 上没有简介。这里也不补。公开的工作都在这一笔上。</p>
+      <a class="pool__go" href="/about/">薄的一页</a>
+    </article>
+
+    <section class="tail" aria-labelledby="tail-heading">
+      <h2 id="tail-heading">飞白</h2>
+      <p>
+        笔锋散开，纸还露着。这一笔没有收。
+        <a href={site.github} rel="noopener noreferrer">{site.githubUser}</a>
+      </p>
+    </section>
+  </main>
+</Base>

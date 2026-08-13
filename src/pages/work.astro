@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import InkPool from '../components/InkPool.astro';
+import { works } from '../data/site';
+---
+
+<Base current="work" kind="work" title="作品" description="公开仓库，停在笔锋顿住的地方。" wide>
+  <main id="content" class="page page--wide">
+    <div class="page__inner">
+      <p class="kicker">Work</p>
+      <h1>作品</h1>
+      <p class="lead" style="max-width: 22em;">
+        不是卡片。是这一笔上的顿挫。每一处都链到 GitHub。
+      </p>
+    </div>
+    <div class="work-grid">
+      {
+        works.map((work, i) => (
+          <InkPool work={work} side={i % 2 === 0 ? 'left' : 'right'} />
+        ))
+      }
+    </div>
+  </main>
+</Base>

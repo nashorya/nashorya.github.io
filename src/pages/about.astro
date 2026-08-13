@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base current="about" kind="about" title="关于" description="GitHub 上没有简介。这里也不补。">
+  <main id="content" class="page">
+    <div class="page__inner">
+      <p class="kicker">About</p>
+      <h1>关于</h1>
+      <div class="about-thin">
+        <p>{site.name}</p>
+        <p>
+          <a class="latin" href={site.github} rel="noopener noreferrer">{site.githubUser}</a>
+        </p>
+        <p>GitHub 上没有简介、地点或社交帐号。这里也不补。</p>
+        <p>公开的工作都在这一笔上。没有履历，没有数字。</p>
+      </div>
+    </div>
+  </main>
+</Base>

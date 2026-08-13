@@ -1,0 +1,66 @@
+---
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+import SiteNav from '../components/SiteNav.astro';
+import StrokeField from '../components/StrokeField.astro';
+import type { StrokeKind } from '../lib/stroke';
+
+type Props = {
+  title?: string;
+  description?: string;
+  kind?: StrokeKind;
+  current?: 'walk' | 'work' | 'journal' | 'about';
+  wide?: boolean;
+};
+
+const {
+  title = site.title,
+  description = site.description,
+  kind = 'walk',
+  current,
+  wide = false,
+} = Astro.props;
+
+const fullTitle = title === site.title ? title : `${title} · ${site.name}`;
+---
+
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light only" />
+    <meta name="theme-color" content="#f3eee3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="/fonts/noto-serif-sc.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="canonical" href={new URL(Astro.url.pathname, site.url).href} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, site.url).href} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: site.name,
+      url: site.url,
+      sameAs: [site.github],
+    })} />
+  </head>
+  <body>
+    <a class="skip" href="#content">跳到正文</a>
+    <SiteNav current={current} />
+    <div class:list={['walk', wide && 'page--wide']} data-stroke-kind={kind}>
+      <StrokeField kind={kind} />
+      <slot />
+    </div>
+  </body>
+</html>

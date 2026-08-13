@@ -1,0 +1,24 @@
+---
+import type { Work } from '../data/site';
+
+type Props = {
+  work: Work;
+  side?: 'left' | 'right';
+};
+
+const { work, side = 'left' } = Astro.props;
+---
+
+<article class:list={['pool', side === 'right' && 'pool--right']} id={work.slug}>
+  <p class="pool__repo">{work.repo}</p>
+  <h2 class="pool__title">
+    <a href={work.href} rel="noopener noreferrer">{work.title}</a>
+  </h2>
+  <ul class="pool__meta">
+    {work.language && <li>{work.language}</li>}
+    {work.fork && <li>分叉</li>}
+    {work.star === 1 && <li>1 star</li>}
+  </ul>
+  <p class="pool__note">{work.note}</p>
+  <a class="pool__go" href={work.href} rel="noopener noreferrer">在 GitHub 上看</a>
+</article>
