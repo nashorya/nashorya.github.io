@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('journal');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toISOString().slice(0, 10);
+---
+
+<Base
+  current="journal"
+  kind="journal"
+  title={post.data.title}
+  description={post.data.excerpt}
+>
+  <main id="content" class="page">
+    <article class="page__inner">
+      <p class="kicker">Journal</p>
+      <h1>{post.data.title}</h1>
+      <p class="meta-line">
+        <time datetime={date}>{date}</time>
+      </p>
+      <div class="prose">
+        <Content />
+      </div>
+      <p class="meta-line" style="margin-top: 4rem;">
+        <a href="/journal/">手记</a>
+      </p>
+    </article>
+  </main>
+</Base>

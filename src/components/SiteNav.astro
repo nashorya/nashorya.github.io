@@ -1,0 +1,38 @@
+---
+import { site } from '../data/site';
+
+type Props = {
+  current?: 'walk' | 'work' | 'journal' | 'about';
+};
+
+const { current } = Astro.props;
+
+const links = [
+  { href: '/', id: 'walk' as const, label: '走' },
+  { href: '/work/', id: 'work' as const, label: '作品' },
+  { href: '/journal/', id: 'journal' as const, label: '手记' },
+  { href: '/about/', id: 'about' as const, label: '关于' },
+];
+---
+
+<header class="site-nav">
+  <a class="site-nav__mark" href="/" aria-current={current === 'walk' ? 'page' : undefined}
+    >{site.name}</a
+  >
+  <nav aria-label="站点">
+    <ul class="site-nav__links">
+      {
+        links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={current === link.id ? 'page' : undefined}>
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={site.github} rel="me noopener noreferrer">GitHub</a>
+      </li>
+    </ul>
+  </nav>
+</header>

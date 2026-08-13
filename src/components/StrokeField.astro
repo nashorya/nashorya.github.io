@@ -1,0 +1,20 @@
+---
+import type { StrokeKind } from '../lib/stroke';
+
+type Props = { kind: StrokeKind };
+const { kind } = Astro.props;
+---
+
+<div class="stroke-field" aria-hidden="true">
+  <canvas data-stroke={kind}></canvas>
+</div>
+
+<script>
+  import { mountStroke, type StrokeKind } from '../lib/stroke';
+
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-stroke]');
+  if (canvas) {
+    const kind = (canvas.dataset.stroke ?? 'walk') as StrokeKind;
+    mountStroke(canvas, kind);
+  }
+</script>
